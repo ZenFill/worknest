@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../../app/Enums/**/*.php';
+
+@theme {
+    --font-sans: 'Google Sans', ui-sans-serif, system-ui, -apple-system, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Google Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-weight-extrabold: 700;
+
+    --color-sky-cloud: #F8FAFC;
+    --color-sky-border: #E2E8F0;
+    --color-ocean: #0284C7;
+    --color-ocean-dark: #0369A1;
+    --color-ocean-soft: #E0F2FE;
+    --color-peach: #FF8A65;
+    --color-peach-soft: #FFF1EC;
+    --color-fresh-green: #22C55E;
+    --color-slate-ink: #1E293B;
+}
+
+/* Calm, unhurried Cross-Document View Transitions for normal page navigation */
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes wn-soft-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes wn-soft-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+::view-transition-old(root) {
+    animation: wn-soft-out 340ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: wn-soft-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wn-site-header {
+    view-transition-name: site-header;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+/* Prevent double-transition flicker whenever Curtain Iris or Curtain Clip-Wipe handles navigation */
+html.wn-curtain-active::view-transition-old(root),
+html.wn-curtain-active::view-transition-new(root),
+html.wn-iris-entering::view-transition-old(root),
+html.wn-iris-entering::view-transition-new(root),
+html.wn-wipe-entering::view-transition-old(root),
+html.wn-wipe-entering::view-transition-new(root) {
+    animation: none !important;
+}
+
+/* Pre-paint guards for Curtain Iris & Curtain Clip-Wipe (zero frame-0 blink) */
+html.wn-iris-entering #wn-iris-curtain {
+    visibility: visible !important;
+    clip-path: circle(160% at 50% 50%) !important;
+}
+
+html.wn-wipe-entering #wn-wipe-curtain {
+    visibility: visible !important;
+    clip-path: inset(0% 0% 0% 0%) !important;
+}
+
+/* Lenis smooth scroll foundation */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+}
+
+@layer base {
+    html {
+        background-color: #F8FAFC;
+        color: #1E293B;
+        font-family: var(--font-sans);
+        font-optical-sizing: auto;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+        font-optical-sizing: auto;
+        letter-spacing: -0.02em;
+    }
+
+    body {
+        background-color: #F8FAFC;
+    }
+
+    button, input, select, textarea {
+        font-family: inherit;
+    }
+
+    [data-count-up] {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.wn-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.08);
+}
+
+.wn-card-hover {
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease, border-color 0.32s ease;
+    will-change: transform;
+}
+
+.wn-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: #7DD3FC;
+    box-shadow: 0 20px 38px -16px rgba(2, 132, 199, 0.16);
+}
+
+.wn-input {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid #CBD5E1;
+    background-color: #FFFFFF;
+    padding: 0.7rem 1rem;
+    font-size: 0.925rem;
+    line-height: 1.45;
+    color: #1E293B;
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.wn-input:focus {
+    outline: none;
+    border-color: #0284C7;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
+}
+
+.wn-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    background-color: #0284C7;
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    padding: 0.72rem 1.3rem;
+    transition: background-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    box-shadow: 0 8px 20px -8px rgba(2, 132, 199, 0.45);
+}
+
+.wn-btn-primary:hover {
+    background-color: #0369A1;
+    transform: translateY(-1px);
+}
+
+.wn-btn-primary:active {
+    transform: translateY(0);
+}
+
+.wn-header-scrolled {
+    box-shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.2);
+}
+
+.wn-dropzone-active {
+    border-color: #0284C7 !important;
+    background-color: #F0F9FF !important;
+}
+
+@media print {
+    body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+    }
+
+    .wn-no-print {
+        display: none !important;
+    }
+
+    [data-ticket-modal] {
+        position: static !important;
+        display: flex !important;
+        padding: 0 !important;
+    }
+
+    #wn-printable-ticket {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        max-width: 100% !important;
+    }
+}

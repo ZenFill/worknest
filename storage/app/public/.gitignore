@@ -1,0 +1,10 @@
+*
+!.gitignore
+!rooms/
+rooms/*
+!rooms/aurora-huddle.jpg
+!rooms/breeze-focus-pod.jpg
+!rooms/cloud-studio-office.jpg
+!rooms/horizon-event-hall.jpg
+!rooms/skyline-boardroom.jpg
+!rooms/solaris-focus-pod.jpg

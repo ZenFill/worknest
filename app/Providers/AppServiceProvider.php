@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Scope the pending-booking badge query to layouts.app so API/error views skip it.
         View::composer('layouts.app', function ($view): void {
             $pendingCount = 0;
 

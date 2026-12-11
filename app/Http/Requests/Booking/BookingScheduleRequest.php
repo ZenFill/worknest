@@ -6,6 +6,9 @@ use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Validator;
 
+/**
+ * Shared schedule validation for creating and rescheduling bookings.
+ */
 abstract class BookingScheduleRequest extends FormRequest
 {
     /**
@@ -21,6 +24,9 @@ abstract class BookingScheduleRequest extends FormRequest
         ];
     }
 
+    /**
+     * Enforce business-hour, minimum-duration, and same-day cutoff rules once base formats pass.
+     */
     public function after(): array
     {
         return [

@@ -153,6 +153,9 @@ export function initRupiahPreview() {
     update();
 }
 
+/**
+ * Intercepts destructive forms marked with `data-confirm-title` and locks the confirm button on submit.
+ */
 export function initConfirmModal() {
     const modal = document.querySelector('[data-confirm-modal]');
     if (!modal) return;
@@ -375,6 +378,9 @@ export function initTicketModal() {
     });
 }
 
+/**
+ * Floating flash notification with a 5-second countdown bar that pauses while hovered.
+ */
 export function initFlashToast() {
     const toast = document.querySelector('[data-flash-toast]');
     if (!toast) return;
@@ -439,6 +445,10 @@ export function initFlashToast() {
     dismissBtn?.addEventListener('click', closeToast);
 }
 
+/**
+ * Prevents duplicate POST/PUT/PATCH/DELETE submissions while leaving GET filters untouched.
+ * Runs after confirm-modal handlers by honoring `event.defaultPrevented`.
+ */
 export function initFormSubmitState() {
     document.addEventListener('submit', (event) => {
         if (event.defaultPrevented) return;

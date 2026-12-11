@@ -78,6 +78,9 @@ class Booking extends Model
         return $date;
     }
 
+    /**
+     * Check whether the session's scheduled start timestamp has already passed.
+     */
     public function hasStarted(): bool
     {
         $date = $this->booking_date->toDateString();
@@ -100,6 +103,9 @@ class Booking extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Include soft-deleted rooms so historical bookings never lose their room name or photo.
+     */
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class)->withTrashed();

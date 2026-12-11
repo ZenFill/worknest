@@ -28,6 +28,7 @@ import {
     XCircle,
 } from 'lucide';
 
+// Explicitly register only icons used in Blade templates so Vite tree-shakes the rest of Lucide.
 const ICON_SET = {
     AlertCircle,
     ArrowLeft,

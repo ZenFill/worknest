@@ -8,6 +8,9 @@ use App\Models\Room;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * Shared validation rules for creating and updating rooms (photo is required only on creation).
+ */
 abstract class RoomRequest extends FormRequest
 {
     public function authorize(): bool

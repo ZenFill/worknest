@@ -79,6 +79,7 @@ class RoomController extends Controller
                 'photo_path' => $photoPath,
             ]);
         } catch (Throwable $e) {
+            // Avoid leaving an orphaned upload on disk if the insert fails.
             $this->photoService->delete($photoPath);
 
             throw $e;
@@ -130,6 +131,7 @@ class RoomController extends Controller
             throw $e;
         }
 
+        // Delete the previous file only after the database record points to the new upload.
         if ($newPhotoPath !== null) {
             $this->photoService->delete($oldPhotoPath);
         }
@@ -143,6 +145,7 @@ class RoomController extends Controller
     {
         $name = $room->name;
 
+        // Soft-delete rooms with booking history so member/admin records keep resolving cleanly.
         if ($room->bookings()->exists()) {
             $room->delete();
 

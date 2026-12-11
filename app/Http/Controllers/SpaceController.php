@@ -35,6 +35,7 @@ class SpaceController extends Controller
             })
             ->when($validType, fn ($q) => $q->where('type', $selectedType))
             ->when($minCapacity > 0, fn ($q) => $q->where('capacity', '>=', $minCapacity))
+            // Always surface bookable rooms ahead of rooms currently under maintenance.
             ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END");
 
         match ($sort) {

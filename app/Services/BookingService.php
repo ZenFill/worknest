@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Centralizes booking pricing, conflict-free scheduling, and status transitions.
+ */
 class BookingService
 {
     public function calculateTotalPrice(Room $room, string $startTime, string $endTime): int
@@ -36,6 +39,7 @@ class BookingService
         $endTime = $this->normalizeTime($data['end_time']);
 
         return DB::transaction(function () use ($user, $room, $data, $startTime, $endTime): Booking {
+            // Lock the room row to serialize concurrent booking attempts on the same space.
             $lockedRoom = Room::query()->whereKey($room->id)->lockForUpdate()->firstOrFail();
 
             if ($lockedRoom->status !== RoomStatus::Available) {
@@ -75,6 +79,7 @@ class BookingService
         $endTime = $this->normalizeTime($data['end_time']);
 
         return DB::transaction(function () use ($booking, $data, $startTime, $endTime): Booking {
+            // Re-lock the room row before checking overlaps so reschedules cannot race new bookings.
             $lockedRoom = Room::query()->whereKey($booking->room_id)->lockForUpdate()->firstOrFail();
 
             if ($lockedRoom->status !== RoomStatus::Available) {
@@ -111,6 +116,7 @@ class BookingService
             ]);
         }
 
+        // Members cannot cancel once the session has begun; admins retain override access.
         if (! $byAdmin && $booking->hasStarted()) {
             throw ValidationException::withMessages([
                 'status' => 'Sesi yang sudah dimulai atau terlewati tidak dapat dibatalkan.',
@@ -136,6 +142,7 @@ class BookingService
 
         $booking->update([
             'status' => $targetStatus,
+            // Preserve any existing admin note when the new transition omits one.
             'admin_note' => $adminNote !== null && trim($adminNote) !== ''
                 ? trim($adminNote)
                 : $booking->admin_note,
@@ -162,6 +169,9 @@ class BookingService
         }
     }
 
+    /**
+     * Pad HH:MM inputs to HH:MM:SS so SQL TIME comparisons stay consistent across drivers.
+     */
     private function normalizeTime(string $time): string
     {
         return strlen($time) === 5 ? $time.':00' : $time;

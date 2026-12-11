@@ -50,6 +50,7 @@ class BookingController extends Controller
         $today = now()->toDateString();
         $nowTime = now()->format('H:i:s');
 
+        // Keep today's approved session visible in the quick E-Ticket banner until its end_time passes.
         $upcomingBooking = $user->bookings()
             ->with('room')
             ->where('status', BookingStatus::Approved->value)
@@ -126,10 +127,14 @@ class BookingController extends Controller
         return back()->with('success', "Pemesanan {$booking->booking_code} telah dibatalkan.");
     }
 
+    /**
+     * Return occupied slots for a room/date so the booking form can highlight conflicts live.
+     */
     public function availability(Request $request, Room $room): JsonResponse
     {
         $date = Booking::parseSafeDate($request->query('date'), allowPast: true);
 
+        // Exclude the booking currently being rescheduled so it does not conflict with itself.
         $ignoreId = $request->integer('ignore_booking_id') ?: null;
 
         $slots = $room->bookings()

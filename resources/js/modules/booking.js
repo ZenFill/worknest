@@ -17,6 +17,12 @@ function getLocalTodayInfo() {
     };
 }
 
+/**
+ * Powers the room detail and reschedule views:
+ * - Paints occupied and elapsed same-day slots (including read-only guest view)
+ * - Supports two-click range selection on the hourly grid
+ * - Fetches live availability on date change and locks submit on invalid/conflicting ranges
+ */
 export function initBookingCalculatorAndSlots() {
     const form = document.querySelector('[data-booking-form]');
     const slotGrid = document.querySelector('[data-slot-grid]');
@@ -208,7 +214,7 @@ export function initBookingCalculatorAndSlots() {
         renderOverlapIndicator();
     };
 
-    // Interactive click on visual hour grid cells
+    // Interactive two-click range selection: first click sets a 1h anchor, second click extends the range.
     let anchorHourStart = null;
     slotCells.forEach((cell) => {
         cell.addEventListener('click', () => {
@@ -295,6 +301,7 @@ export function initBookingCalculatorAndSlots() {
     });
     dateInput?.addEventListener('change', fetchSlots);
 
+    // After a validation redirect with old('booking_date'), re-fetch slots if the date changed from server defaults.
     if (dateInput?.value && initialDate && dateInput.value !== initialDate) {
         fetchSlots();
     } else {

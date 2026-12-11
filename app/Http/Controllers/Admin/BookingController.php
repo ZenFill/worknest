@@ -20,6 +20,7 @@ class BookingController extends Controller
         $status = (string) $request->query('status', '');
         $search = trim((string) $request->query('search', ''));
         $rawDate = trim((string) $request->query('date', ''));
+        // Ignore malformed date query values instead of falling back to today's date silently.
         $date = $rawDate !== '' && Booking::parseSafeDate($rawDate, allowPast: true) === $rawDate
             ? $rawDate
             : '';

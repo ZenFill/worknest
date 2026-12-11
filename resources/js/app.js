@@ -20,6 +20,8 @@ import {
     initUserMenu,
 } from './modules/ui';
 
+// Single entry bundle shared across public, member, and admin pages.
+// Each initializer checks for its target DOM hooks and exits early when absent.
 document.addEventListener('DOMContentLoaded', () => {
     initIcons();
     initPageCurtains();

@@ -57,6 +57,9 @@ class Room extends Model
         ];
     }
 
+    /**
+     * Resolve rooms by slug in public and admin URLs instead of exposing numeric IDs.
+     */
     public function getRouteKeyName(): string
     {
         return 'slug';
@@ -72,6 +75,9 @@ class Room extends Model
         return $query->where('status', RoomStatus::Available->value);
     }
 
+    /**
+     * Return the public asset URL directly without hitting the filesystem on every card render.
+     */
     protected function photoUrl(): Attribute
     {
         return Attribute::get(fn (): string => $this->photo_path
@@ -86,6 +92,9 @@ class Room extends Model
         );
     }
 
+    /**
+     * Generate a unique slug across active and soft-deleted rooms so restored spaces never collide.
+     */
     public static function generateUniqueSlug(string $name, ?int $ignoreId = null): string
     {
         $base = Str::slug($name) ?: 'space';

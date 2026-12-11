@@ -5,6 +5,10 @@ namespace App\Services;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Handles room photo persistence on the public disk.
+ * Callers store first and delete old files only after DB writes succeed.
+ */
 class RoomPhotoService
 {
     public function store(UploadedFile $file): string
